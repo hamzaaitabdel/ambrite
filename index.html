@@ -3,276 +3,351 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#121613">
-  <meta name="description" content="Ambrite brings the ritual of film photography to your iPhone. Load a roll, choose a film and take 36 pictures. Coming soon to the App Store.">
-  <meta property="og:title" content="Ambrite — A little more like film.">
-  <meta property="og:description" content="A film camera for your iPhone. Coming soon to the App Store.">
+  <meta name="theme-color" content="#f3ebd8">
+  <meta name="description" content="Ambrite is a film camera for your iPhone. Choose a film, load a roll and enjoy the ritual of photography. Coming soon to the App Store.">
+  <meta property="og:title" content="Ambrite — A film camera for iPhone">
+  <meta property="og:description" content="Choose a film, load a roll and enjoy taking photographs. Available now on the App Store.">
+  <link rel="canonical" href="https://hamzaaitabdel.github.io/ambrite/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ambrite">
+  <meta property="og:url" content="https://hamzaaitabdel.github.io/ambrite/">
+  <meta property="og:image" content="https://hamzaaitabdel.github.io/ambrite/assets/social-preview.jpg">
+  <meta property="og:image:secure_url" content="https://hamzaaitabdel.github.io/ambrite/assets/social-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ambrite's amber app icon, film camera interface, a sunset photograph, and the Download on the App Store badge.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ambrite — A film camera for iPhone">
+  <meta name="twitter:description" content="Choose a film, load a roll and make 36 photographs. Available now on the App Store.">
+  <meta name="twitter:image" content="https://hamzaaitabdel.github.io/ambrite/assets/social-preview.jpg">
+  <meta name="twitter:image:alt" content="Ambrite's amber app icon, film camera interface, a sunset photograph, and the Download on the App Store badge.">
   <link rel="icon" type="image/webp" href="assets/icon.webp">
-  <title>Ambrite — A little more like film</title>
+  <link rel="preload" href="assets/jost.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Ambrite — Film camera for iPhone</title>
   <style>
+    @font-face {
+      font-family: Jost;
+      src: url("assets/jost.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+    }
     :root {
-      color-scheme: dark;
-      --ground: #0f1210;
-      --page: #121613;
-      --drawer: #1b211d;
-      --line: #323b35;
-      --cream: #f3ebd8;
-      --soft: #cbd2c5;
-      --quiet: #b9c2b3;
-      --gold: #f2c879;
-      --accent: #f0532b;
+      --paper: #f3ebd8;
       --ink: #171c18;
-      --serif: Georgia, 'Times New Roman', serif;
-      --sans: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      --ground: #121613;
+      --green: #24352b;
+      --gold: #f2c879;
+      --quiet: #b9c2b3;
+      --soft: #cbd2c5;
+      --accent: #f0532b;
+      --light-table: #e6e9e1;
+      --display: Jost, "Avenir Next", sans-serif;
+      --body: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 40px; }
-    body { margin: 0; background: var(--page); color: var(--cream); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+    html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
     img { display: block; max-width: 100%; height: auto; }
+    button, a { -webkit-tap-highlight-color: #b7a16b40; touch-action: manipulation; }
+    .skip-link { position: absolute; top: -60px; left: 16px; z-index: 5; padding: 10px 16px; background: var(--ground); color: var(--paper); }
+    .skip-link:focus { top: 8px; }
     a { color: inherit; text-decoration: none; }
-    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 2px; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    .wrap { max-width: 1280px; width: calc(100% - 112px); margin-inline: auto; }
-    .top { border-bottom: 1px solid var(--line); }
-    .nav { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; gap: 11px; align-items: center; font-weight: 650; font-size: 24px; letter-spacing: -.06em; }
-    .brand img { width: 39px; height: 39px; border-radius: 12px; }
-    .nav-links { display: flex; align-items: center; gap: 35px; color: var(--quiet); font-size: 13px; font-weight: 500; }
-    .nav-links a:hover, .footer a:hover { color: var(--gold); }
-    .status { display: inline-flex; align-items: center; gap: 9px; color: var(--gold); font-size: 12px; font-weight: 600; letter-spacing: .025em; white-space: nowrap; }
-    .status::before { content: ''; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 13px #f0532b80; }
-    .hero { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; min-height: 700px; gap: 24px; padding-block: 36px 45px; }
-    .hero-copy { position: relative; z-index: 1; padding-block: 42px; }
-    .eyebrow { font-size: 11px; line-height: 1.5; text-transform: uppercase; letter-spacing: .21em; font-weight: 650; color: var(--gold); margin: 0 0 20px; }
-    h1, h2, h3, p { margin: 0; }
-    h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.065em; line-height: .99; }
-    h1 { font-size: clamp(72px, 7.3vw, 112px); }
-    h1 em { font-weight: 400; color: var(--gold); }
-    .hero-copy > p:not(.eyebrow) { margin-top: 28px; color: var(--soft); max-width: 465px; font-size: 19px; line-height: 1.65; }
-    .launch { margin-top: 38px; display: inline-flex; flex-direction: column; padding: 15px 25px 16px 21px; border: 1px solid #665b43; border-radius: 12px; background: #28291e; gap: 3px; }
-    .launch-top { display: flex; align-items: center; gap: 8px; color: var(--gold); font: 600 10px/1.5 var(--sans); text-transform: uppercase; letter-spacing: .12em; }
-    .launch-top::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-    .launch strong { font-size: 18px; font-weight: 600; letter-spacing: -.03em; color: var(--cream); }
-    .compat { margin-left: 15px; color: var(--quiet); font-size: 12px; vertical-align: middle; white-space: nowrap; }
-    .hero-visual { position: relative; height: 650px; display: grid; place-items: center; isolation: isolate; overflow: hidden; border-radius: 4px; background: radial-gradient(ellipse at 46% 41%, #3b4739 0%, #243129 45%, #171e19 78%); }
-    .hero-visual::before { content: ''; position: absolute; inset: 20px; border: 1px solid #b9c2b321; pointer-events: none; z-index: -1; }
-    .hero-visual::after { content: ''; position: absolute; width: 76%; aspect-ratio: 1; border: 1px solid #f3ebd817; border-radius: 50%; transform: translate(-10%, -4%); z-index: -1; box-shadow: 0 0 0 37px #f3ebd807, 0 0 0 74px #f3ebd804; }
-    .film-print { position: absolute; background: var(--cream); padding: 9px 9px 26px; border: 1px solid #f3ebd8; box-shadow: 0 26px 52px #0007; }
-    .film-print img { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
-    .film-print small { position: absolute; bottom: 6px; left: 10px; font: 600 9px/1.2 var(--sans); letter-spacing: .08em; color: #777166; }
-    .film-print.back { width: 32%; top: 19%; left: 8%; transform: rotate(-12deg); opacity: .84; }
-    .film-print.front { width: 35%; bottom: 14%; right: 6%; transform: rotate(12deg); z-index: -1; }
-    .hero-phone { width: 46%; max-width: 264px; aspect-ratio: 1000/2136; border-radius: 11% / 5.2%; box-shadow: 0 38px 80px #000a, 0 0 0 1px #b69a58; filter: drop-shadow(0 3px 4px #0008); object-fit: cover; transform: rotate(-5deg); }
-    .visual-caption { position: absolute; bottom: 33px; left: 35px; font-size: 10px; font-weight: 500; letter-spacing: .16em; color: #b9c2b3; text-transform: uppercase; }
-    .visual-caption:last-child { left: auto; right: 35px; }
-    .specs { display: grid; grid-template-columns: repeat(4, 1fr); padding: 24px 0 27px; border-block: 1px solid var(--line); }
-    .spec { padding: 4px 26px; border-left: 1px solid var(--line); display: flex; align-items: baseline; gap: 12px; }
-    .spec:first-child { border-left: 0; padding-left: 0; }
-    .spec strong { font: 400 32px/1.1 var(--serif); letter-spacing: -.05em; color: var(--cream); white-space: nowrap; }
-    .spec span { color: var(--quiet); font-size: 12px; line-height: 1.5; }
-    .section { padding-block: 110px; }
-    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 36px; margin-bottom: 42px; }
-    h2 { font-size: clamp(50px, 5.1vw, 78px); }
-    .section-head > p { max-width: 370px; color: var(--quiet); font-size: 16px; }
-    .filmstrip { padding: 28px 20px; background: #15120f; border: 1px solid #3c3327; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-    .filmstrip::before, .filmstrip::after { content: ''; position: absolute; left: 20px; right: 20px; height: 7px; background: repeating-linear-gradient(90deg, #79796b 0 11px, transparent 11px 24px); opacity: .65; }
-    .filmstrip::before { top: 9px; }
-    .filmstrip::after { bottom: 9px; }
-    .frame { margin: 0; padding: 5px 5px 0; background: #0d0b09; border: 1px solid #493c2d; min-width: 0; }
-    .frame img { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
-    .frame figcaption { display: flex; justify-content: space-between; padding: 7px 4px 4px; gap: 6px; font: 500 9px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; color: #dfab58; text-transform: uppercase; letter-spacing: .04em; }
-    .strip-note { margin-top: 12px; color: var(--quiet); font-size: 12px; text-align: right; }
-    .feature-section { background: #e9e9de; color: var(--ink); }
-    .feature-section .eyebrow { color: #78522e; }
-    .features { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .feature { min-width: 0; position: relative; overflow: hidden; background: #f5f2e7; border-radius: 4px; padding: 34px 34px 0; display: flex; flex-direction: column; align-items: flex-start; }
-    .feature.dark { background: #24352b; color: var(--cream); }
-    .feature h3 { font: 400 clamp(34px, 3.2vw, 50px)/1.07 var(--serif); letter-spacing: -.05em; max-width: 420px; }
-    .feature p { color: #566057; margin: 13px 0 28px; max-width: 405px; font-size: 15px; }
-    .feature.dark p { color: var(--soft); }
-    .feature-art { height: 440px; width: 100%; position: relative; display: grid; justify-items: center; align-items: start; overflow: hidden; }
-    .feature-art img { width: 51%; max-width: 200px; border-radius: 11% / 5.2%; box-shadow: 0 15px 35px #0f12104d, 0 0 0 1px #ae985c; }
-    .feature-art::before { content: ''; height: 400px; width: 400px; border: 1px solid #82755c2b; border-radius: 50%; position: absolute; transform: translateY(28px); }
-    .feature-art img { position: relative; }
-    .feature.wide { grid-column: 1 / -1; min-height: 490px; padding: 55px 60px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 55px; background: #d6dacd; }
-    .feature.wide .feature-art { height: auto; overflow: visible; display: flex; align-items: center; justify-content: center; }
-    .feature.wide .feature-art::before { width: 87%; height: auto; aspect-ratio: 1; }
-    .feature.wide .feature-art img { width: 47%; max-width: 245px; transform: rotate(7deg); }
-    .feature.wide .feature-art .sample { width: 41%; aspect-ratio: 3/4; padding: 9px 9px 26px; object-fit: cover; background: #f3ebd8; border-radius: 0; position: absolute; left: 1%; transform: rotate(-10deg); }
-    .privacy { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 70px; padding-block: 100px; border-bottom: 1px solid var(--line); }
-    .privacy p { color: var(--quiet); max-width: 480px; margin-top: 20px; }
-    .privacy-list { list-style: none; padding: 0; margin: 0; }
-    .privacy-list li { border-top: 1px solid var(--line); padding: 18px 0; color: var(--cream); display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 17px; }
-    .privacy-list li:last-child { border-bottom: 1px solid var(--line); }
-    .privacy-list li span { color: var(--gold); font-size: 20px; }
-    .privacy a { display: inline-block; margin-top: 20px; text-decoration: underline; text-underline-offset: 4px; color: var(--gold); font-size: 14px; }
-    .closing { text-align: center; padding-block: 100px 107px; }
-    .closing img { width: 84px; height: 84px; border-radius: 22px; margin: 0 auto 30px; box-shadow: 0 18px 35px #0005; }
-    .closing h2 { font-size: clamp(51px, 6vw, 90px); }
-    .closing p { color: var(--quiet); margin-top: 22px; }
-    .closing .launch { margin-top: 25px; text-align: left; }
-    .footer { border-top: 1px solid var(--line); color: var(--quiet); padding-block: 28px; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 24px; align-items: center; font-size: 12px; }
-    .footer-brand { color: var(--cream); font-weight: 650; font-size: 15px; letter-spacing: -.045em; }
-    .footer a { margin-left: 24px; }
-    @media (max-width: 1100px) {
+    a:focus-visible, button:focus-visible { outline: 2px solid #bd421f; outline-offset: 4px; }
+    button { font: inherit; cursor: pointer; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 500; text-wrap: balance; }
+    .wrap { max-width: 1240px; width: calc(100% - 112px); margin-inline: auto; }
+    .header { border-bottom: 1px solid #171c1820; }
+    .nav { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font: 500 28px/1 var(--display); letter-spacing: -.055em; }
+    .brand img { width: 40px; height: 40px; border-radius: 11px; }
+    .nav-links { display: flex; gap: 36px; align-items: center; font-size: 14px; }
+    .nav-links a, .footer a { display: inline-flex; align-items: center; min-height: 44px; }
+    .nav-links a:hover, .footer a:hover { text-decoration: underline; text-underline-offset: 5px; }
+    .hero { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1fr); align-items: center; gap: clamp(36px, 6vw, 100px); padding: 46px 0 56px; }
+    .hero h1 { font-size: clamp(57px, 5.35vw, 78px); line-height: .96; letter-spacing: -.06em; max-width: 600px; }
+    .hero-copy > p { font-size: 19px; line-height: 1.55; max-width: 425px; margin-top: 26px; color: #435046; }
+    .launch { margin-top: 35px; display: inline-flex; gap: 13px; align-items: center; }
+    .launch img { width: 52px; height: 52px; border-radius: 13px; }
+    .launch strong { display: block; font-size: 16px; font-weight: 650; letter-spacing: -.02em; }
+    .launch small { display: block; color: #586258; font-size: 12px; }
+    .hero-visual { position: relative; display: grid; grid-template-columns: .87fr 1.13fr; min-width: 0; align-items: stretch; background: var(--green); }
+    .hero-device { display: flex; align-items: center; justify-content: center; padding: 30px 19px; min-width: 0; }
+    .hero-device img { width: 100%; max-width: 248px; border-radius: 11% / 5.2%; box-shadow: 0 5px 25px #0f121040; }
+    .hero-photo { position: relative; min-width: 0; background: #090a09; overflow: hidden; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: contain; }
+    .hero-caption { margin-top: 9px; font-size: 11px; text-align: right; color: #586258; }
+    .gallery-section { background: var(--light-table); padding: 88px 0 80px; }
+    .gallery-header { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-bottom: 34px; }
+    h2 { font-size: clamp(40px, 4.1vw, 60px); line-height: 1.03; letter-spacing: -.055em; }
+    .gallery-header p { color: #4c5750; max-width: 330px; line-height: 1.5; font-size: 16px; }
+    .light-table { display: grid; grid-template-columns: 1.08fr .92fr; gap: 16px; }
+    .contact-sheet { display: grid; align-content: center; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; padding: 12px; background: #15120f; }
+    .frame { background: #1f1a15; padding: 6px; border: 0; color: #f2c879; display: flex; flex-direction: column; align-items: stretch; text-align: left; min-width: 0; position: relative; }
+    .frame[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--gold); }
+    .frame:hover { background: #4a3825; }
+    .frame:focus-visible { outline-color: var(--gold); outline-offset: 0; }
+    .frame img { width: 100%; aspect-ratio: 2/3; object-fit: cover; }
+    .frame-number { font: 400 11px/1.1 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 5px 3px 1px; display: flex; justify-content: space-between; gap: 6px; }
+    .frame-number span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .print-view { display: grid; grid-template-rows: 1fr auto; background: #fbfaf5; padding: 20px; min-width: 0; }
+    .print-image { display: flex; align-items: center; justify-content: center; min-height: 0; }
+    .print-image img { max-height: 566px; max-width: 100%; object-fit: contain; width: auto; }
+    .print-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 18px 0 0; }
+    .print-meta strong { display: block; font-size: 15px; font-weight: 600; }
+    .print-meta small { color: #586359; font-size: 12px; }
+    .gallery-controls { display: flex; gap: 8px; }
+    .gallery-controls button { display: grid; place-items: center; width: 44px; height: 44px; background: transparent; color: var(--ink); border: 1px solid #aeb7aa; border-radius: 50%; }
+    .gallery-controls button:hover { background: #e6e9e1; }
+    .gallery-controls svg { width: 19px; height: 19px; }
+    .gallery-caption { margin: 12px 0 0; color: #4c5750; font-size: 12px; }
+    .camera-section { color: var(--paper); background: var(--ground); padding: 92px 0 76px; }
+    .camera-heading { max-width: 665px; margin-bottom: 43px; }
+    .camera-heading p { max-width: 460px; margin-top: 15px; color: var(--soft); }
+    .screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(25px, 5vw, 85px); }
+    .screen { display: flex; flex-direction: column; gap: 24px; align-items: center; min-width: 0; }
+    .screen img { width: min(80%, 248px); border-radius: 10.5% / 5%; box-shadow: 0 8px 26px #0005, 0 0 0 1px #776747; }
+    .screen-copy { text-align: left; width: 100%; border-top: 1px solid #323b35; padding: 18px 0 0; }
+    .screen h3 { font-size: 28px; letter-spacing: -.045em; line-height: 1.1; }
+    .screen p { color: var(--soft); font-size: 15px; margin-top: 10px; }
+    .details { border-top: 1px solid #323b35; margin-top: 44px; padding-top: 27px; color: var(--quiet); font-size: 14px; }
+    .details strong { color: var(--paper); font-weight: 600; }
+    .details p + p { margin-top: 8px; }
+    .camera-section a:focus-visible { outline-color: var(--gold); }
+    .privacy-section { padding: 68px 0 62px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.8fr); gap: 70px; align-items: center; }
+    .privacy-section p { color: #4b574e; margin-top: 16px; max-width: 450px; }
+    .privacy-section a { display: inline-flex; align-items: center; min-height: 44px; color: #264b37; text-decoration: underline; text-underline-offset: 4px; margin-top: 6px; }
+    .privacy-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid #b1b8aa; }
+    .privacy-list li { padding: 10px 0; border-bottom: 1px solid #b1b8aa; display: flex; justify-content: space-between; align-items: center; font-size: 15px; gap: 15px; }
+    .privacy-list svg { width: 18px; height: 18px; flex: 0 0 auto; color: #31523e; }
+    .footer { background: var(--green); color: var(--paper); padding: 32px 0 24px; }
+    .footer-top { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .footer .launch { margin: 0; }
+    .footer .launch small { color: var(--soft); }
+    .footer-links { display: flex; gap: 23px; font-size: 14px; }
+    .footer-bottom { margin-top: 26px; border-top: 1px solid #b9c2b333; padding-top: 15px; color: var(--quiet); display: flex; justify-content: space-between; gap: 25px; font-size: 12px; }
+    .footer-bottom a { text-decoration: underline; text-underline-offset: 3px; min-height: 0; }
+    .footer a:focus-visible { outline-color: var(--gold); }
+    @media (max-width: 1050px) {
       .wrap { width: calc(100% - 72px); }
-      .hero { min-height: 590px; }
-      .hero-visual { height: 560px; }
-      .compat { display: block; margin: 13px 0 0; }
-      .spec { flex-direction: column; gap: 5px; }
+      .hero { gap: 30px; }
+      .hero h1 { font-size: clamp(48px,6.1vw,67px); }
+      .hero-device { padding: 24px 12px; }
+      .hero-copy > p { font-size: 17px; }
+      .print-image img { max-height: 490px; }
     }
-    @media (max-width: 760px) {
-      .wrap { width: calc(100% - 38px); }
-      .nav { min-height: 70px; gap: 12px; }
-      .brand { font-size: 22px; }
-      .brand img { width: 34px; height: 34px; border-radius: 10px; }
-      .nav-links { gap: 18px; font-size: 12px; }
-      .nav-links a:first-child, .nav .status { display: none; }
-      .hero { grid-template-columns: 1fr; padding: 28px 0 23px; gap: 14px; }
-      .hero-copy { padding: 24px 0 18px; }
-      h1 { font-size: clamp(62px, 13vw, 94px); }
-      .hero-copy > p:not(.eyebrow) { font-size: 17px; margin-top: 22px; }
-      .launch { margin-top: 25px; }
-      .compat { display: block; margin: 12px 0 0; }
-      .hero-visual { height: clamp(440px, 115vw, 570px); }
-      .hero-phone { width: 49%; max-width: 217px; }
-      .visual-caption { left: 22px; bottom: 24px; font-size: 8px; }
-      .visual-caption:last-child { right: 22px; }
-      .hero-visual::before { inset: 13px; }
-      .specs { grid-template-columns: repeat(2, 1fr); gap: 12px 0; padding: 15px 0; }
-      .spec { padding: 10px 15px; }
-      .spec:nth-child(3) { border-left: 0; padding-left: 0; }
-      .spec strong { font-size: 29px; }
-      .section { padding-block: 65px; }
-      .section-head { display: block; margin-bottom: 25px; }
-      .section-head > p { margin-top: 20px; }
-      .filmstrip { grid-template-columns: repeat(5, minmax(138px, 1fr)); overflow-x: auto; scrollbar-color: #74684b #15120f; gap: 7px; padding: 24px 12px; }
-      .filmstrip::before, .filmstrip::after { display: none; }
-      .features { grid-template-columns: 1fr; gap: 12px; }
-      .feature { padding: 26px 24px 0; }
-      .feature-art { height: 365px; }
-      .feature-art img { width: 54%; max-width: 168px; }
-      .feature.wide { grid-column: auto; display: flex; padding: 27px 24px 38px; gap: 10px; }
-      .feature.wide .feature-art { min-height: 340px; }
-      .privacy { grid-template-columns: 1fr; gap: 35px; padding-block: 65px; }
-      .closing { padding-block: 70px; }
-      .footer-inner { flex-wrap: wrap; }
-      .footer a { margin-left: 0; margin-right: 20px; }
+    @media (max-width: 720px) {
+      .wrap { width: calc(100% - 36px); }
+      .nav { min-height: 68px; gap: 16px; }
+      .brand { font-size: 24px; }
+      .brand img { width: 34px; height: 34px; border-radius: 9px; }
+      .nav-links { gap: 19px; font-size: 13px; }
+      .nav-links a:first-child, .nav-links a:nth-child(2) { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 29px 0 24px; gap: 30px; }
+      .hero h1 { font-size: clamp(49px,11vw,74px); line-height: 1; }
+      .hero-copy > p { margin-top: 16px; line-height: 1.5; }
+      .launch { margin-top: 23px; gap: 11px; }
+      .launch img { width: 46px; height: 46px; border-radius: 11px; }
+      .launch strong { font-size: 14px; }
+      .hero-device { padding: 18px 11px; }
+      .hero-caption { text-align: left; }
+      .gallery-section, .camera-section { padding: 51px 0 45px; }
+      .gallery-header { display: block; margin-bottom: 22px; }
+      .gallery-header p { margin-top: 12px; }
+      .light-table { display: flex; flex-direction: column-reverse; gap: 8px; }
+      .contact-sheet { gap: 5px; padding: 7px; grid-template-columns: repeat(3,minmax(0,1fr)); }
+      .frame { padding: 4px; }
+      .frame-number { font-size: 9px; }
+      .frame-number span:last-child { display: none; }
+      .print-view { padding: 12px; }
+      .print-image img { max-height: min(70vw,380px); }
+      .print-meta { padding-top: 12px; }
+      .print-meta strong { font-size: 14px; }
+      .print-meta small { font-size: 11px; }
+      .camera-heading { margin-bottom: 30px; }
+      .screens { gap: 32px; grid-template-columns: 1fr; }
+      .screen { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0,1fr); gap: 18px; }
+      .screen img { width: 100%; max-width: 205px; }
+      .screen-copy { border: 0; padding: 0; }
+      .screen h3 { font-size: 25px; }
+      .screen p { font-size: 14px; line-height: 1.5; }
+      .details { margin-top: 32px; }
+      .privacy-section { padding: 49px 0 44px; grid-template-columns: 1fr; gap: 23px; }
+      .footer-top { flex-wrap: wrap; gap: 12px; }
+      .footer-links { width: 100%; }
+      .footer-bottom { display: block; margin-top: 8px; }
+      .footer-bottom > span { display: block; margin-top: 8px; }
     }
-    @media (max-width: 365px) {
-      .compat { display: block; margin: 13px 0 0; }
-      .nav-links { gap: 12px; }
+    @media (max-width: 360px) {
+      .nav-links { gap: 13px; }
+      .screen { gap: 14px; }
+      .screen h3 { font-size: 21px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
-  <header class="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
     <nav class="wrap nav" aria-label="Main navigation">
-      <a class="brand" href="./" aria-label="Ambrite home"><img src="assets/icon.webp" alt="" width="39" height="39">Ambrite</a>
+      <a class="brand" href="./" aria-label="Ambrite home"><img src="assets/icon.webp" alt="" width="40" height="40"><span translate="no">Ambrite</span></a>
       <div class="nav-links">
-        <a href="#experience">The experience</a>
-        <a href="support.html">Support</a>
+        <a href="#camera">Camera</a>
+        <a href="#gallery">Gallery</a>
+        <a href="support.html">Help</a>
         <a href="privacy.html">Privacy</a>
       </div>
-      <span class="status">Coming soon to iPhone</span>
     </nav>
   </header>
-  <main>
+  <main id="main">
     <section class="wrap hero" aria-labelledby="main-title">
       <div class="hero-copy">
-        <p class="eyebrow">A film camera for iPhone</p>
-        <h1 id="main-title">A little more<br>like <em>film.</em></h1>
-        <p>Load a roll. Fall in love with a film. Take 36 pictures and rediscover the quiet pleasure of making photographs.</p>
-        <div class="launch" aria-label="Coming soon to the App Store">
-          <span class="launch-top">For iPhone</span>
-          <strong>Available on the App Store soon</strong>
-        </div>
-        <span class="compat">Requires iOS 17+</span>
-      </div>
-      <div class="hero-visual">
-        <div class="film-print back" aria-hidden="true"><img src="assets/pier.webp" alt=""><small>ROSE QUARTZ</small></div>
-        <div class="film-print front" aria-hidden="true"><img src="assets/beach.webp" alt=""><small>AMBRITE</small></div>
-        <img class="hero-phone" src="assets/camera.webp" alt="Ambrite camera interface with a sunlit blue door in the viewfinder, brass film dial and shutter" width="800" height="1709" fetchpriority="high">
-        <span class="visual-caption">Ambrite · Camera</span>
-        <span class="visual-caption">Designed for iPhone</span>
-      </div>
-    </section>
-    <div class="wrap specs" aria-label="Ambrite at a glance">
-      <div class="spec"><strong>36</strong><span>Frames per roll</span></div>
-      <div class="spec"><strong>30</strong><span>Film looks</span></div>
-      <div class="spec"><strong>13–120 mm</strong><span>Lens looks*</span></div>
-      <div class="spec"><strong>0</strong><span>Ads or trackers</span></div>
-    </div>
-    <section class="wrap section" id="experience">
-      <div class="section-head">
-        <div><p class="eyebrow">The Ambrite experience</p><h2>Every frame<br>has character.</h2></div>
-        <p>From the warmth of Ambrite 200 to the quiet tones of Obsidian, discover film looks named after stones. See the look in the viewfinder as you compose.</p>
-      </div>
-      <div class="filmstrip" aria-label="Gallery of Ambrite's sample scenes" tabindex="0">
-        <figure class="frame"><img src="assets/beach.webp" alt="Blue and cream beach umbrellas on a sunny shore" width="700" height="1050"><figcaption><span>01</span><span>Ambrite</span></figcaption></figure>
-        <figure class="frame"><img src="assets/door.webp" alt="Bougainvillea above a blue door" width="700" height="1050"><figcaption><span>02</span><span>Color</span></figcaption></figure>
-        <figure class="frame"><img src="assets/pier.webp" alt="Wooden pier and lighthouse in evening light" width="700" height="1050"><figcaption><span>03</span><span>Golden hour</span></figcaption></figure>
-        <figure class="frame"><img src="assets/table.webp" alt="Vintage brass and green camera on a table" width="700" height="1050"><figcaption><span>04</span><span>Still life</span></figcaption></figure>
-        <figure class="frame"><img src="assets/night.webp" alt="A striped cafe awning glowing after dark" width="700" height="1050"><figcaption><span>05</span><span>After dark</span></figcaption></figure>
-      </div>
-      <p class="strip-note">Illustrative scenes from Ambrite's demo camera. Film simulations by <a href="https://glass-works.ai" style="text-decoration:underline;text-underline-offset:3px">Glass Works</a> (CC BY 4.0).</p>
-    </section>
-    <section class="feature-section">
-      <div class="wrap section">
-        <div class="section-head"><div><p class="eyebrow">From shutter to print</p><h2>Made for the<br>way you see.</h2></div></div>
-        <div class="features">
-          <article class="feature dark">
-            <h3>A roll of your own.</h3>
-            <p>Take 36 pictures, then revisit the whole roll on a contact sheet. Every frame remembers the film it was taken on.</p>
-            <div class="feature-art"><img src="assets/roll.webp" alt="Ambrite contact sheet showing a selection of film photographs" width="640" height="1367"></div>
-          </article>
-          <article class="feature">
-            <h3>Find your film.</h3>
-            <p>Choose from 30 film looks, from soft and sunlit to grainy black and white. Bring that character to photos and video.</p>
-            <div class="feature-art"><img src="assets/films.webp" alt="Ambrite film selection showing Ambrite, Sunstone, Fluorite and Obsidian" width="640" height="1367"></div>
-          </article>
-          <article class="feature wide">
-            <div>
-              <p class="eyebrow">Make it yours</p>
-              <h3>Worth keeping.</h3>
-              <p>Frame a memory with a paper border, date and film name. Edit your photographs, revisit them by roll or month, and share the ones you love.</p>
-              <p>Choose from five aspect ratios and nine lens looks, from 13 to 120 mm.*</p>
-              <p style="font-size:12px">*Available lenses depend on your iPhone's cameras.</p>
-            </div>
-            <div class="feature-art"><img class="sample" src="assets/pier.webp" alt=""><img src="assets/print.webp" alt="A finished paper-bordered photograph in Ambrite" width="640" height="1367"></div>
-          </article>
+        <h1 id="main-title">A film camera<br>for your iPhone.</h1>
+        <p>Choose a film, load a roll and make 36 photographs. Ambrite brings the familiar ritual of film to the camera you always carry.</p>
+        <div class="launch">
+          <img src="assets/icon.webp" alt="" width="52" height="52">
+          <div><strong>Coming soon to the App Store</strong><small>Requires iOS 17 or later</small></div>
         </div>
       </div>
-    </section>
-    <section class="wrap privacy">
       <div>
-        <p class="eyebrow">A personal camera</p>
-        <h2>Yours, and<br>only yours.</h2>
-        <p>Your photos and videos live on your iPhone. Ambrite is built for photography, with no account required and no data collected.</p>
-        <a href="privacy.html">Read our privacy policy</a>
+        <div class="hero-visual">
+          <div class="hero-device"><img src="assets/camera.webp" alt="Ambrite camera with a brass film dial, shutter and live viewfinder" width="800" height="1709" fetchpriority="high"></div>
+          <figure class="hero-photo">
+            <img src="assets/photo-171.webp" alt="An airplane wing through a window at sunset, with an orange date stamp" width="800" height="1200" fetchpriority="high">
+          </figure>
+        </div>
+        <p class="hero-caption">Camera preview and photograph taken during development.</p>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="gallery-header">
+          <h2 id="gallery-title">From the camera roll.</h2>
+          <p>Six frames from our December travels, taken with Ambrite while we were building it.</p>
+        </div>
+        <div class="light-table">
+          <div class="contact-sheet" role="group" aria-label="Select a photograph">
+            <button type="button" class="frame" aria-pressed="true" data-src="assets/photo-310.webp" data-title="Bratislava" data-date="2026-12-25" data-alt="A narrow cobbled street framed by golden buildings and a green church tower">
+              <img src="assets/photo-310.webp" alt="A narrow cobbled street in Bratislava" width="800" height="1200">
+              <span class="frame-number"><span>01</span><span>Bratislava</span></span>
+            </button>
+            <button type="button" class="frame" aria-pressed="false" data-src="assets/photo-270.webp" data-title="Vienna" data-date="2026-12-24" data-alt="An illuminated church with a pointed tower against a dark night sky">
+              <img src="assets/photo-270.webp" alt="An illuminated church in Vienna at night" width="800" height="1200">
+              <span class="frame-number"><span>02</span><span>Vienna</span></span>
+            </button>
+            <button type="button" class="frame" aria-pressed="false" data-src="assets/photo-365.webp" data-title="Bratislava" data-date="2026-12-25" data-alt="A red tram approaching through a steel bridge under a cloudy sky">
+              <img src="assets/photo-365.webp" alt="A tram crossing a bridge in Bratislava" width="800" height="1200">
+              <span class="frame-number"><span>03</span><span>Bratislava</span></span>
+            </button>
+            <button type="button" class="frame" aria-pressed="false" data-src="assets/photo-407.webp" data-title="Vienna" data-date="2026-12-26" data-alt="A view looking up through a large stone arch and courtyard">
+              <img src="assets/photo-407.webp" alt="An architectural arch in Vienna" width="800" height="1200">
+              <span class="frame-number"><span>04</span><span>Vienna</span></span>
+            </button>
+            <button type="button" class="frame" aria-pressed="false" data-src="assets/photo-366.webp" data-title="Bratislava" data-date="2026-12-25" data-alt="A pale blue church beneath a blue and clouded sky">
+              <img src="assets/photo-366.webp" alt="The Blue Church in Bratislava" width="800" height="1200">
+              <span class="frame-number"><span>05</span><span>Bratislava</span></span>
+            </button>
+            <button type="button" class="frame" aria-pressed="false" data-src="assets/photo-373.webp" data-title="Bratislava" data-date="2026-12-25" data-alt="Traffic and street lights along a city road at dusk">
+              <img src="assets/photo-373.webp" alt="A city road in Bratislava after dark" width="800" height="1200">
+              <span class="frame-number"><span>06</span><span>Bratislava</span></span>
+            </button>
+          </div>
+          <figure class="print-view">
+            <div class="print-image"><img id="selected-photo" src="assets/photo-310.webp" alt="A narrow cobbled street framed by golden buildings and a green church tower" width="800" height="1200"></div>
+            <figcaption class="print-meta">
+              <div aria-live="polite"><strong id="photo-location">Bratislava</strong><small id="photo-date">25 December 2026</small></div>
+              <div class="gallery-controls">
+                <button type="button" id="previous-photo" aria-label="Previous photograph">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+                </button>
+                <button type="button" id="next-photo" aria-label="Next photograph">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>
+                </button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="gallery-caption">Select a frame to see the picture.</p>
+      </div>
+    </section>
+
+    <section class="camera-section" id="camera" aria-labelledby="camera-title">
+      <div class="wrap">
+        <div class="camera-heading">
+          <h2 id="camera-title">Before and after the shutter.</h2>
+          <p>Ambrite makes choosing a film, taking a picture and looking back at a roll part of the same experience.</p>
+        </div>
+        <div class="screens">
+          <article class="screen">
+            <img src="assets/films.webp" alt="Ambrite film selection showing four of its film simulations" width="640" height="1367" loading="lazy">
+            <div class="screen-copy"><h3>Choose a film.</h3><p>30 looks named after stones. See how each film renders color and light in your viewfinder, before you take the picture.</p></div>
+          </article>
+          <article class="screen">
+            <img src="assets/roll.webp" alt="Ambrite contact sheet with 36 film frames and photographs" width="640" height="1367" loading="lazy">
+            <div class="screen-copy"><h3>Keep a roll.</h3><p>Make 36 frames and look back at them together. Every picture remembers the film it was taken on.</p></div>
+          </article>
+          <article class="screen">
+            <img src="assets/print.webp" alt="Photograph in Ambrite with a paper border and date" width="640" height="1367" loading="lazy">
+            <div class="screen-copy"><h3>Make a print.</h3><p>Edit or share with a paper border and the date. Give a photograph a frame that suits the moment.</p></div>
+          </article>
+        </div>
+        <div class="details">
+          <p><strong>Also in Ambrite</strong> &nbsp; Five picture formats, film looks in video, a photo editor, and nine lens looks from 13 to 120 mm, depending on your iPhone.</p>
+          <p>Film simulations from GlassMeter by <a href="https://glass-works.ai" style="text-decoration:underline;text-underline-offset:3px">Glass Works</a>, licensed under CC BY 4.0.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap privacy-section">
+      <div>
+        <h2>A camera of your own.</h2>
+        <p>Your photos and videos live on your iPhone. Ambrite is private by design, with optional copies in your Photos library.</p>
+        <a href="privacy.html">Privacy policy</a>
       </div>
       <ul class="privacy-list">
-        <li>No account needed <span aria-hidden="true">✓</span></li>
-        <li>No advertising <span aria-hidden="true">✓</span></li>
-        <li>No tracking <span aria-hidden="true">✓</span></li>
-        <li>Photos stored on your device <span aria-hidden="true">✓</span></li>
+        <li>No account needed <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></li>
+        <li>No advertising <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></li>
+        <li>No tracking or data collection <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></li>
       </ul>
     </section>
-    <section class="wrap closing">
-      <img src="assets/icon.webp" alt="Ambrite app icon" width="84" height="84">
-      <h2>Ready for your first roll?</h2>
-      <p>Ambrite is currently in App Store review.</p>
-      <div class="launch"><span class="launch-top">For iPhone</span><strong>Available on the App Store soon</strong></div>
-    </section>
   </main>
+
   <footer class="footer">
-    <div class="wrap footer-inner">
-      <span><span class="footer-brand">Ambrite</span> &nbsp;·&nbsp; A film camera for iPhone</span>
-      <div><a href="support.html">Help and contact</a><a href="privacy.html">Privacy policy</a></div>
-      <span>© 2026 Ambrite</span>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="launch"><img src="assets/icon.webp" alt="" width="52" height="52"><div><strong>Ambrite for iPhone</strong><small>Coming soon to the App Store</small></div></div>
+        <div class="footer-links"><a href="support.html">Help and contact</a><a href="privacy.html">Privacy policy</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Ambrite</span><span>Created by Hamza Ait Abdelouahab</span></div>
     </div>
   </footer>
+  <script>
+    const frames = Array.from(document.querySelectorAll(".frame"));
+    const selectedPhoto = document.getElementById("selected-photo");
+    const locationLabel = document.getElementById("photo-location");
+    const dateLabel = document.getElementById("photo-date");
+    let currentIndex = 0;
+
+    function selectFrame(index) {
+      currentIndex = (index + frames.length) % frames.length;
+      const frame = frames[currentIndex];
+      frames.forEach((item, position) => {
+        item.setAttribute("aria-pressed", String(position === currentIndex));
+      });
+      selectedPhoto.src = frame.dataset.src;
+      selectedPhoto.alt = frame.dataset.alt;
+      locationLabel.textContent = frame.dataset.title;
+      dateLabel.textContent = new Intl.DateTimeFormat("en-GB", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"}).format(new Date(frame.dataset.date));
+    }
+
+    frames.forEach((frame, index) => {
+      frame.addEventListener("click", () => selectFrame(index));
+    });
+    document.getElementById("previous-photo").addEventListener("click", () => selectFrame(currentIndex - 1));
+    document.getElementById("next-photo").addEventListener("click", () => selectFrame(currentIndex + 1));
+  </script>
 </body>
 </html>
