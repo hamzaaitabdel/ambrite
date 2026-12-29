@@ -1,26 +1,278 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ambrite</title>
-<style>
-  :root { color-scheme: dark; }
-  body { margin: 0; background: #121613; color: #cbd2c5; font: 17px/1.6 system-ui, -apple-system, sans-serif; }
-  main { max-width: 640px; margin: 0 auto; padding: 48px 20px 72px; }
-  h1 { color: #f3ebd8; font-size: 30px; line-height: 1.2; margin: 0 0 4px; }
-  h2 { color: #f3ebd8; font-size: 19px; margin: 32px 0 4px; }
-  p { margin: 0 0 12px; }
-  a { color: #f2c879; }
-  .date { color: #b9c2b3; font-size: 15px; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121613">
+  <meta name="description" content="Ambrite brings the ritual of film photography to your iPhone. Load a roll, choose a film and take 36 pictures. Coming soon to the App Store.">
+  <meta property="og:title" content="Ambrite — A little more like film.">
+  <meta property="og:description" content="A film camera for your iPhone. Coming soon to the App Store.">
+  <link rel="icon" type="image/webp" href="assets/icon.webp">
+  <title>Ambrite — A little more like film</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ground: #0f1210;
+      --page: #121613;
+      --drawer: #1b211d;
+      --line: #323b35;
+      --cream: #f3ebd8;
+      --soft: #cbd2c5;
+      --quiet: #b9c2b3;
+      --gold: #f2c879;
+      --accent: #f0532b;
+      --ink: #171c18;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 40px; }
+    body { margin: 0; background: var(--page); color: var(--cream); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; border-radius: 2px; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { max-width: 1280px; width: calc(100% - 112px); margin-inline: auto; }
+    .top { border-bottom: 1px solid var(--line); }
+    .nav { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; gap: 11px; align-items: center; font-weight: 650; font-size: 24px; letter-spacing: -.06em; }
+    .brand img { width: 39px; height: 39px; border-radius: 12px; }
+    .nav-links { display: flex; align-items: center; gap: 35px; color: var(--quiet); font-size: 13px; font-weight: 500; }
+    .nav-links a:hover, .footer a:hover { color: var(--gold); }
+    .status { display: inline-flex; align-items: center; gap: 9px; color: var(--gold); font-size: 12px; font-weight: 600; letter-spacing: .025em; white-space: nowrap; }
+    .status::before { content: ''; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 13px #f0532b80; }
+    .hero { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; min-height: 700px; gap: 24px; padding-block: 36px 45px; }
+    .hero-copy { position: relative; z-index: 1; padding-block: 42px; }
+    .eyebrow { font-size: 11px; line-height: 1.5; text-transform: uppercase; letter-spacing: .21em; font-weight: 650; color: var(--gold); margin: 0 0 20px; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.065em; line-height: .99; }
+    h1 { font-size: clamp(72px, 7.3vw, 112px); }
+    h1 em { font-weight: 400; color: var(--gold); }
+    .hero-copy > p:not(.eyebrow) { margin-top: 28px; color: var(--soft); max-width: 465px; font-size: 19px; line-height: 1.65; }
+    .launch { margin-top: 38px; display: inline-flex; flex-direction: column; padding: 15px 25px 16px 21px; border: 1px solid #665b43; border-radius: 12px; background: #28291e; gap: 3px; }
+    .launch-top { display: flex; align-items: center; gap: 8px; color: var(--gold); font: 600 10px/1.5 var(--sans); text-transform: uppercase; letter-spacing: .12em; }
+    .launch-top::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .launch strong { font-size: 18px; font-weight: 600; letter-spacing: -.03em; color: var(--cream); }
+    .compat { margin-left: 15px; color: var(--quiet); font-size: 12px; vertical-align: middle; white-space: nowrap; }
+    .hero-visual { position: relative; height: 650px; display: grid; place-items: center; isolation: isolate; overflow: hidden; border-radius: 4px; background: radial-gradient(ellipse at 46% 41%, #3b4739 0%, #243129 45%, #171e19 78%); }
+    .hero-visual::before { content: ''; position: absolute; inset: 20px; border: 1px solid #b9c2b321; pointer-events: none; z-index: -1; }
+    .hero-visual::after { content: ''; position: absolute; width: 76%; aspect-ratio: 1; border: 1px solid #f3ebd817; border-radius: 50%; transform: translate(-10%, -4%); z-index: -1; box-shadow: 0 0 0 37px #f3ebd807, 0 0 0 74px #f3ebd804; }
+    .film-print { position: absolute; background: var(--cream); padding: 9px 9px 26px; border: 1px solid #f3ebd8; box-shadow: 0 26px 52px #0007; }
+    .film-print img { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+    .film-print small { position: absolute; bottom: 6px; left: 10px; font: 600 9px/1.2 var(--sans); letter-spacing: .08em; color: #777166; }
+    .film-print.back { width: 32%; top: 19%; left: 8%; transform: rotate(-12deg); opacity: .84; }
+    .film-print.front { width: 35%; bottom: 14%; right: 6%; transform: rotate(12deg); z-index: -1; }
+    .hero-phone { width: 46%; max-width: 264px; aspect-ratio: 1000/2136; border-radius: 11% / 5.2%; box-shadow: 0 38px 80px #000a, 0 0 0 1px #b69a58; filter: drop-shadow(0 3px 4px #0008); object-fit: cover; transform: rotate(-5deg); }
+    .visual-caption { position: absolute; bottom: 33px; left: 35px; font-size: 10px; font-weight: 500; letter-spacing: .16em; color: #b9c2b3; text-transform: uppercase; }
+    .visual-caption:last-child { left: auto; right: 35px; }
+    .specs { display: grid; grid-template-columns: repeat(4, 1fr); padding: 24px 0 27px; border-block: 1px solid var(--line); }
+    .spec { padding: 4px 26px; border-left: 1px solid var(--line); display: flex; align-items: baseline; gap: 12px; }
+    .spec:first-child { border-left: 0; padding-left: 0; }
+    .spec strong { font: 400 32px/1.1 var(--serif); letter-spacing: -.05em; color: var(--cream); white-space: nowrap; }
+    .spec span { color: var(--quiet); font-size: 12px; line-height: 1.5; }
+    .section { padding-block: 110px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 36px; margin-bottom: 42px; }
+    h2 { font-size: clamp(50px, 5.1vw, 78px); }
+    .section-head > p { max-width: 370px; color: var(--quiet); font-size: 16px; }
+    .filmstrip { padding: 28px 20px; background: #15120f; border: 1px solid #3c3327; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .filmstrip::before, .filmstrip::after { content: ''; position: absolute; left: 20px; right: 20px; height: 7px; background: repeating-linear-gradient(90deg, #79796b 0 11px, transparent 11px 24px); opacity: .65; }
+    .filmstrip::before { top: 9px; }
+    .filmstrip::after { bottom: 9px; }
+    .frame { margin: 0; padding: 5px 5px 0; background: #0d0b09; border: 1px solid #493c2d; min-width: 0; }
+    .frame img { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+    .frame figcaption { display: flex; justify-content: space-between; padding: 7px 4px 4px; gap: 6px; font: 500 9px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; color: #dfab58; text-transform: uppercase; letter-spacing: .04em; }
+    .strip-note { margin-top: 12px; color: var(--quiet); font-size: 12px; text-align: right; }
+    .feature-section { background: #e9e9de; color: var(--ink); }
+    .feature-section .eyebrow { color: #78522e; }
+    .features { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .feature { min-width: 0; position: relative; overflow: hidden; background: #f5f2e7; border-radius: 4px; padding: 34px 34px 0; display: flex; flex-direction: column; align-items: flex-start; }
+    .feature.dark { background: #24352b; color: var(--cream); }
+    .feature h3 { font: 400 clamp(34px, 3.2vw, 50px)/1.07 var(--serif); letter-spacing: -.05em; max-width: 420px; }
+    .feature p { color: #566057; margin: 13px 0 28px; max-width: 405px; font-size: 15px; }
+    .feature.dark p { color: var(--soft); }
+    .feature-art { height: 440px; width: 100%; position: relative; display: grid; justify-items: center; align-items: start; overflow: hidden; }
+    .feature-art img { width: 51%; max-width: 200px; border-radius: 11% / 5.2%; box-shadow: 0 15px 35px #0f12104d, 0 0 0 1px #ae985c; }
+    .feature-art::before { content: ''; height: 400px; width: 400px; border: 1px solid #82755c2b; border-radius: 50%; position: absolute; transform: translateY(28px); }
+    .feature-art img { position: relative; }
+    .feature.wide { grid-column: 1 / -1; min-height: 490px; padding: 55px 60px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 55px; background: #d6dacd; }
+    .feature.wide .feature-art { height: auto; overflow: visible; display: flex; align-items: center; justify-content: center; }
+    .feature.wide .feature-art::before { width: 87%; height: auto; aspect-ratio: 1; }
+    .feature.wide .feature-art img { width: 47%; max-width: 245px; transform: rotate(7deg); }
+    .feature.wide .feature-art .sample { width: 41%; aspect-ratio: 3/4; padding: 9px 9px 26px; object-fit: cover; background: #f3ebd8; border-radius: 0; position: absolute; left: 1%; transform: rotate(-10deg); }
+    .privacy { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 70px; padding-block: 100px; border-bottom: 1px solid var(--line); }
+    .privacy p { color: var(--quiet); max-width: 480px; margin-top: 20px; }
+    .privacy-list { list-style: none; padding: 0; margin: 0; }
+    .privacy-list li { border-top: 1px solid var(--line); padding: 18px 0; color: var(--cream); display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 17px; }
+    .privacy-list li:last-child { border-bottom: 1px solid var(--line); }
+    .privacy-list li span { color: var(--gold); font-size: 20px; }
+    .privacy a { display: inline-block; margin-top: 20px; text-decoration: underline; text-underline-offset: 4px; color: var(--gold); font-size: 14px; }
+    .closing { text-align: center; padding-block: 100px 107px; }
+    .closing img { width: 84px; height: 84px; border-radius: 22px; margin: 0 auto 30px; box-shadow: 0 18px 35px #0005; }
+    .closing h2 { font-size: clamp(51px, 6vw, 90px); }
+    .closing p { color: var(--quiet); margin-top: 22px; }
+    .closing .launch { margin-top: 25px; text-align: left; }
+    .footer { border-top: 1px solid var(--line); color: var(--quiet); padding-block: 28px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 24px; align-items: center; font-size: 12px; }
+    .footer-brand { color: var(--cream); font-weight: 650; font-size: 15px; letter-spacing: -.045em; }
+    .footer a { margin-left: 24px; }
+    @media (max-width: 1100px) {
+      .wrap { width: calc(100% - 72px); }
+      .hero { min-height: 590px; }
+      .hero-visual { height: 560px; }
+      .compat { display: block; margin: 13px 0 0; }
+      .spec { flex-direction: column; gap: 5px; }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 38px); }
+      .nav { min-height: 70px; gap: 12px; }
+      .brand { font-size: 22px; }
+      .brand img { width: 34px; height: 34px; border-radius: 10px; }
+      .nav-links { gap: 18px; font-size: 12px; }
+      .nav-links a:first-child, .nav .status { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 28px 0 23px; gap: 14px; }
+      .hero-copy { padding: 24px 0 18px; }
+      h1 { font-size: clamp(62px, 13vw, 94px); }
+      .hero-copy > p:not(.eyebrow) { font-size: 17px; margin-top: 22px; }
+      .launch { margin-top: 25px; }
+      .compat { display: block; margin: 12px 0 0; }
+      .hero-visual { height: clamp(440px, 115vw, 570px); }
+      .hero-phone { width: 49%; max-width: 217px; }
+      .visual-caption { left: 22px; bottom: 24px; font-size: 8px; }
+      .visual-caption:last-child { right: 22px; }
+      .hero-visual::before { inset: 13px; }
+      .specs { grid-template-columns: repeat(2, 1fr); gap: 12px 0; padding: 15px 0; }
+      .spec { padding: 10px 15px; }
+      .spec:nth-child(3) { border-left: 0; padding-left: 0; }
+      .spec strong { font-size: 29px; }
+      .section { padding-block: 65px; }
+      .section-head { display: block; margin-bottom: 25px; }
+      .section-head > p { margin-top: 20px; }
+      .filmstrip { grid-template-columns: repeat(5, minmax(138px, 1fr)); overflow-x: auto; scrollbar-color: #74684b #15120f; gap: 7px; padding: 24px 12px; }
+      .filmstrip::before, .filmstrip::after { display: none; }
+      .features { grid-template-columns: 1fr; gap: 12px; }
+      .feature { padding: 26px 24px 0; }
+      .feature-art { height: 365px; }
+      .feature-art img { width: 54%; max-width: 168px; }
+      .feature.wide { grid-column: auto; display: flex; padding: 27px 24px 38px; gap: 10px; }
+      .feature.wide .feature-art { min-height: 340px; }
+      .privacy { grid-template-columns: 1fr; gap: 35px; padding-block: 65px; }
+      .closing { padding-block: 70px; }
+      .footer-inner { flex-wrap: wrap; }
+      .footer a { margin-left: 0; margin-right: 20px; }
+    }
+    @media (max-width: 365px) {
+      .compat { display: block; margin: 13px 0 0; }
+      .nav-links { gap: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
 </head>
 <body>
-<main>
-<h1>Ambrite</h1>
-<p class="date">A film camera for your iPhone.</p>
-<p><a href="support.html">Help and contact</a></p>
-<p><a href="privacy.html">Privacy policy</a></p>
-</main>
+  <header class="top">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="./" aria-label="Ambrite home"><img src="assets/icon.webp" alt="" width="39" height="39">Ambrite</a>
+      <div class="nav-links">
+        <a href="#experience">The experience</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+      <span class="status">Coming soon to iPhone</span>
+    </nav>
+  </header>
+  <main>
+    <section class="wrap hero" aria-labelledby="main-title">
+      <div class="hero-copy">
+        <p class="eyebrow">A film camera for iPhone</p>
+        <h1 id="main-title">A little more<br>like <em>film.</em></h1>
+        <p>Load a roll. Fall in love with a film. Take 36 pictures and rediscover the quiet pleasure of making photographs.</p>
+        <div class="launch" aria-label="Coming soon to the App Store">
+          <span class="launch-top">For iPhone</span>
+          <strong>Available on the App Store soon</strong>
+        </div>
+        <span class="compat">Requires iOS 17+</span>
+      </div>
+      <div class="hero-visual">
+        <div class="film-print back" aria-hidden="true"><img src="assets/pier.webp" alt=""><small>ROSE QUARTZ</small></div>
+        <div class="film-print front" aria-hidden="true"><img src="assets/beach.webp" alt=""><small>AMBRITE</small></div>
+        <img class="hero-phone" src="assets/camera.webp" alt="Ambrite camera interface with a sunlit blue door in the viewfinder, brass film dial and shutter" width="800" height="1709" fetchpriority="high">
+        <span class="visual-caption">Ambrite · Camera</span>
+        <span class="visual-caption">Designed for iPhone</span>
+      </div>
+    </section>
+    <div class="wrap specs" aria-label="Ambrite at a glance">
+      <div class="spec"><strong>36</strong><span>Frames per roll</span></div>
+      <div class="spec"><strong>30</strong><span>Film looks</span></div>
+      <div class="spec"><strong>13–120 mm</strong><span>Lens looks*</span></div>
+      <div class="spec"><strong>0</strong><span>Ads or trackers</span></div>
+    </div>
+    <section class="wrap section" id="experience">
+      <div class="section-head">
+        <div><p class="eyebrow">The Ambrite experience</p><h2>Every frame<br>has character.</h2></div>
+        <p>From the warmth of Ambrite 200 to the quiet tones of Obsidian, discover film looks named after stones. See the look in the viewfinder as you compose.</p>
+      </div>
+      <div class="filmstrip" aria-label="Gallery of Ambrite's sample scenes" tabindex="0">
+        <figure class="frame"><img src="assets/beach.webp" alt="Blue and cream beach umbrellas on a sunny shore" width="700" height="1050"><figcaption><span>01</span><span>Ambrite</span></figcaption></figure>
+        <figure class="frame"><img src="assets/door.webp" alt="Bougainvillea above a blue door" width="700" height="1050"><figcaption><span>02</span><span>Color</span></figcaption></figure>
+        <figure class="frame"><img src="assets/pier.webp" alt="Wooden pier and lighthouse in evening light" width="700" height="1050"><figcaption><span>03</span><span>Golden hour</span></figcaption></figure>
+        <figure class="frame"><img src="assets/table.webp" alt="Vintage brass and green camera on a table" width="700" height="1050"><figcaption><span>04</span><span>Still life</span></figcaption></figure>
+        <figure class="frame"><img src="assets/night.webp" alt="A striped cafe awning glowing after dark" width="700" height="1050"><figcaption><span>05</span><span>After dark</span></figcaption></figure>
+      </div>
+      <p class="strip-note">Illustrative scenes from Ambrite's demo camera. Film simulations by <a href="https://glass-works.ai" style="text-decoration:underline;text-underline-offset:3px">Glass Works</a> (CC BY 4.0).</p>
+    </section>
+    <section class="feature-section">
+      <div class="wrap section">
+        <div class="section-head"><div><p class="eyebrow">From shutter to print</p><h2>Made for the<br>way you see.</h2></div></div>
+        <div class="features">
+          <article class="feature dark">
+            <h3>A roll of your own.</h3>
+            <p>Take 36 pictures, then revisit the whole roll on a contact sheet. Every frame remembers the film it was taken on.</p>
+            <div class="feature-art"><img src="assets/roll.webp" alt="Ambrite contact sheet showing a selection of film photographs" width="640" height="1367"></div>
+          </article>
+          <article class="feature">
+            <h3>Find your film.</h3>
+            <p>Choose from 30 film looks, from soft and sunlit to grainy black and white. Bring that character to photos and video.</p>
+            <div class="feature-art"><img src="assets/films.webp" alt="Ambrite film selection showing Ambrite, Sunstone, Fluorite and Obsidian" width="640" height="1367"></div>
+          </article>
+          <article class="feature wide">
+            <div>
+              <p class="eyebrow">Make it yours</p>
+              <h3>Worth keeping.</h3>
+              <p>Frame a memory with a paper border, date and film name. Edit your photographs, revisit them by roll or month, and share the ones you love.</p>
+              <p>Choose from five aspect ratios and nine lens looks, from 13 to 120 mm.*</p>
+              <p style="font-size:12px">*Available lenses depend on your iPhone's cameras.</p>
+            </div>
+            <div class="feature-art"><img class="sample" src="assets/pier.webp" alt=""><img src="assets/print.webp" alt="A finished paper-bordered photograph in Ambrite" width="640" height="1367"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap privacy">
+      <div>
+        <p class="eyebrow">A personal camera</p>
+        <h2>Yours, and<br>only yours.</h2>
+        <p>Your photos and videos live on your iPhone. Ambrite is built for photography, with no account required and no data collected.</p>
+        <a href="privacy.html">Read our privacy policy</a>
+      </div>
+      <ul class="privacy-list">
+        <li>No account needed <span aria-hidden="true">✓</span></li>
+        <li>No advertising <span aria-hidden="true">✓</span></li>
+        <li>No tracking <span aria-hidden="true">✓</span></li>
+        <li>Photos stored on your device <span aria-hidden="true">✓</span></li>
+      </ul>
+    </section>
+    <section class="wrap closing">
+      <img src="assets/icon.webp" alt="Ambrite app icon" width="84" height="84">
+      <h2>Ready for your first roll?</h2>
+      <p>Ambrite is currently in App Store review.</p>
+      <div class="launch"><span class="launch-top">For iPhone</span><strong>Available on the App Store soon</strong></div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span><span class="footer-brand">Ambrite</span> &nbsp;·&nbsp; A film camera for iPhone</span>
+      <div><a href="support.html">Help and contact</a><a href="privacy.html">Privacy policy</a></div>
+      <span>© 2026 Ambrite</span>
+    </div>
+  </footer>
 </body>
 </html>
