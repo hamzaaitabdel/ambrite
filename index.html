@@ -50,11 +50,11 @@
     html { scroll-behavior: smooth; scroll-padding-top: 20px; }
     body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
     img { display: block; max-width: 100%; height: auto; }
-    button, a { -webkit-tap-highlight-color: #b7a16b40; touch-action: manipulation; }
-    .skip-link { position: absolute; top: -60px; left: 16px; z-index: 5; padding: 10px 16px; background: var(--ground); color: var(--paper); }
+    button, a, select { -webkit-tap-highlight-color: #b7a16b40; touch-action: manipulation; }
+    .skip-link { position: absolute; top: -60px; inset-inline-start: 16px; z-index: 5; padding: 10px 16px; background: var(--ground); color: var(--paper); }
     .skip-link:focus { top: 8px; }
     a { color: inherit; text-decoration: none; }
-    a:focus-visible, button:focus-visible { outline: 2px solid #bd421f; outline-offset: 4px; }
+    a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid #bd421f; outline-offset: 4px; }
     button { font: inherit; cursor: pointer; }
     h1, h2, h3, p, figure { margin: 0; }
     h1, h2, h3 { font-family: var(--display); font-weight: 500; text-wrap: balance; }
@@ -63,7 +63,13 @@
     .nav { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
     .brand { display: inline-flex; align-items: center; gap: 9px; font: 500 28px/1 var(--display); letter-spacing: -.055em; }
     .brand img { width: 40px; height: 40px; border-radius: 11px; }
-    .nav-links { display: flex; gap: 36px; align-items: center; font-size: 14px; }
+    .nav-links { display: flex; gap: clamp(18px, 2.5vw, 36px); align-items: center; font-size: 14px; }
+    .language-picker { flex: 0 0 auto; }
+    .language-picker select { width: 110px; min-height: 44px; padding: 8px; border: 1px solid #171c1826; border-radius: 6px; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+    .language-picker select:hover { border-color: #171c1860; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .brand { white-space: nowrap; }
+    .brand span { font-family: Jost, "Avenir Next", sans-serif; letter-spacing: -.055em; }
     .nav-links a, .footer a { display: inline-flex; align-items: center; min-height: 44px; }
     .nav-links a:hover, .footer a:hover { text-decoration: underline; text-underline-offset: 5px; }
     .hero { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1fr); align-items: center; gap: clamp(36px, 6vw, 100px); padding: 46px 0 56px; }
@@ -78,14 +84,14 @@
     .hero-device img { width: 100%; max-width: 248px; border-radius: 11% / 5.2%; box-shadow: 0 5px 25px #0f121040; }
     .hero-photo { position: relative; min-width: 0; background: #090a09; overflow: hidden; }
     .hero-photo img { width: 100%; height: 100%; object-fit: contain; }
-    .hero-caption { margin-top: 9px; font-size: 11px; text-align: right; color: #586258; }
+    .hero-caption { margin-top: 9px; font-size: 11px; text-align: end; color: #586258; }
     .gallery-section { background: var(--light-table); padding: 88px 0 80px; }
     .gallery-header { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-bottom: 34px; }
     h2 { font-size: clamp(40px, 4.1vw, 60px); line-height: 1.03; letter-spacing: -.055em; }
     .gallery-header p { color: #4c5750; max-width: 330px; line-height: 1.5; font-size: 16px; }
     .light-table { display: grid; grid-template-columns: 1.08fr .92fr; gap: 16px; }
     .contact-sheet { display: grid; align-content: center; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; padding: 12px; background: #15120f; }
-    .frame { background: #1f1a15; padding: 6px; border: 0; color: #f2c879; display: flex; flex-direction: column; align-items: stretch; text-align: left; min-width: 0; position: relative; }
+    .frame { background: #1f1a15; padding: 6px; border: 0; color: #f2c879; display: flex; flex-direction: column; align-items: stretch; text-align: start; min-width: 0; position: relative; }
     .frame[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--gold); }
     .frame:hover { background: #4a3825; }
     .frame:focus-visible { outline-color: var(--gold); outline-offset: 0; }
@@ -109,7 +115,7 @@
     .screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(25px, 5vw, 85px); }
     .screen { display: flex; flex-direction: column; gap: 24px; align-items: center; min-width: 0; }
     .screen img { width: min(80%, 248px); border-radius: 10.5% / 5%; box-shadow: 0 8px 26px #0005, 0 0 0 1px #776747; }
-    .screen-copy { text-align: left; width: 100%; border-top: 1px solid #323b35; padding: 18px 0 0; }
+    .screen-copy { text-align: start; width: 100%; border-top: 1px solid #323b35; padding: 18px 0 0; }
     .screen h3 { font-size: 28px; letter-spacing: -.045em; line-height: 1.1; }
     .screen p { color: var(--soft); font-size: 15px; margin-top: 10px; }
     .details { border-top: 1px solid #323b35; margin-top: 44px; padding-top: 27px; color: var(--quiet); font-size: 14px; }
@@ -130,6 +136,12 @@
     .footer-bottom { margin-top: 26px; border-top: 1px solid #b9c2b333; padding-top: 15px; color: var(--quiet); display: flex; justify-content: space-between; gap: 25px; font-size: 12px; }
     .footer-bottom a { text-decoration: underline; text-underline-offset: 3px; min-height: 0; }
     .footer a:focus-visible { outline-color: var(--gold); }
+    html[dir="rtl"] { --display: "Noto Sans Arabic", "Geeza Pro", Tahoma, Arial, sans-serif; --body: "Noto Sans Arabic", "Geeza Pro", Tahoma, Arial, sans-serif; }
+    html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { letter-spacing: 0; line-height: 1.3; font-weight: 600; }
+    html[dir="rtl"] .hero h1 { font-size: clamp(42px, 4.6vw, 66px); }
+    html[dir="rtl"] .gallery-controls svg { transform: scaleX(-1); }
+    html[dir="rtl"] .frame-number { font-family: var(--body); }
+    html[dir="rtl"] .launch strong { letter-spacing: 0; }
     @media (max-width: 1050px) {
       .wrap { width: calc(100% - 72px); }
       .hero { gap: 30px; }
@@ -143,16 +155,18 @@
       .nav { min-height: 68px; gap: 16px; }
       .brand { font-size: 24px; }
       .brand img { width: 34px; height: 34px; border-radius: 9px; }
-      .nav-links { gap: 19px; font-size: 13px; }
+      .nav-links { gap: 14px; font-size: 13px; }
+      .language-picker select { width: 99px; }
       .nav-links a:first-child, .nav-links a:nth-child(2) { display: none; }
       .hero { grid-template-columns: 1fr; padding: 29px 0 24px; gap: 30px; }
       .hero h1 { font-size: clamp(49px,11vw,74px); line-height: 1; }
+      html[dir="rtl"] .hero h1 { font-size: clamp(37px,10vw,62px); }
       .hero-copy > p { margin-top: 16px; line-height: 1.5; }
       .launch { margin-top: 23px; gap: 11px; }
       .launch img { width: 46px; height: 46px; border-radius: 11px; }
       .launch strong { font-size: 14px; }
       .hero-device { padding: 18px 11px; }
-      .hero-caption { text-align: left; }
+      .hero-caption { text-align: start; }
       .gallery-section, .camera-section { padding: 51px 0 45px; }
       .gallery-header { display: block; margin-bottom: 22px; }
       .gallery-header p { margin-top: 12px; }
@@ -180,6 +194,9 @@
       .footer-bottom { display: block; margin-top: 8px; }
       .footer-bottom > span { display: block; margin-top: 8px; }
     }
+    @media (max-width: 480px) {
+      .nav-links a[href="privacy.html"] { display: none; }
+    }
     @media (max-width: 360px) {
       .nav-links { gap: 13px; }
       .screen { gap: 14px; }
@@ -189,70 +206,80 @@
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
   <header class="header">
-    <nav class="wrap nav" aria-label="Main navigation">
-      <a class="brand" href="./" aria-label="Ambrite home"><img src="assets/icon.webp" alt="" width="40" height="40"><span translate="no">Ambrite</span></a>
+    <nav class="wrap nav" aria-label="Main navigation" data-i18n-aria="mainNavigation">
+      <a class="brand" href="./" aria-label="Ambrite home" data-i18n-aria="home"><img src="assets/icon.webp" alt="" width="40" height="40"><span translate="no">Ambrite</span></a>
       <div class="nav-links">
-        <a href="#camera">Camera</a>
-        <a href="#gallery">Gallery</a>
-        <a href="support.html">Help</a>
-        <a href="privacy.html">Privacy</a>
+        <a href="#camera" data-i18n="navCamera">Camera</a>
+        <a href="#gallery" data-i18n="navGallery">Gallery</a>
+        <a href="support.html" hreflang="en" data-i18n="navHelp">Help</a>
+        <a href="privacy.html" hreflang="en" data-i18n="navPrivacy">Privacy</a>
+        <div class="language-picker">
+          <label class="visually-hidden" for="site-language" data-i18n="language">Language</label>
+          <select id="site-language">
+            <option value="device" data-i18n="deviceLanguage">Use device language</option>
+            <option value="en" lang="en" selected>English</option>
+            <option value="fr" lang="fr">Français</option>
+            <option value="de" lang="de">Deutsch</option>
+            <option value="ar" lang="ar">العربية</option>
+          </select>
+        </div>
       </div>
     </nav>
   </header>
   <main id="main">
     <section class="wrap hero" aria-labelledby="main-title">
       <div class="hero-copy">
-        <h1 id="main-title">A film camera<br>for your iPhone.</h1>
-        <p>Choose a film, load a roll and make 36 photographs. Ambrite brings the familiar ritual of film to the camera you always carry.</p>
+        <h1 id="main-title"><span data-i18n="heroTitle1">A film camera</span><br><span data-i18n="heroTitle2">for your iPhone.</span></h1>
+        <p data-i18n="heroDescription">Choose a film, load a roll and make 36 photographs. Ambrite brings the familiar ritual of film to the camera you always carry.</p>
         <div class="launch">
           <img src="assets/icon.webp" alt="" width="52" height="52">
-          <div><strong>Coming soon to the App Store</strong><small>Requires iOS 17 or later</small></div>
+          <div><strong data-i18n="comingSoon">Coming soon to the App Store</strong><small data-i18n="requiresIOS">Requires iOS 17 or later</small></div>
         </div>
       </div>
       <div>
         <div class="hero-visual">
-          <div class="hero-device"><img src="assets/camera.webp" alt="Ambrite camera with a brass film dial, shutter and live viewfinder" width="800" height="1709" fetchpriority="high"></div>
+          <div class="hero-device"><img src="assets/camera.webp" alt="Ambrite camera with a brass film dial, shutter and live viewfinder" data-i18n-alt="heroCameraAlt" width="800" height="1709" fetchpriority="high"></div>
           <figure class="hero-photo">
-            <img src="assets/photo-171.webp" alt="An airplane wing through a window at sunset, with an orange date stamp" width="800" height="1200" fetchpriority="high">
+            <img src="assets/photo-171.webp" alt="An airplane wing through a window at sunset, with an orange date stamp" data-i18n-alt="heroPhotoAlt" width="800" height="1200" fetchpriority="high">
           </figure>
         </div>
-        <p class="hero-caption">Camera preview and photograph taken during development.</p>
+        <p class="hero-caption" data-i18n="heroCaption">Camera preview and photograph taken during development.</p>
       </div>
     </section>
 
     <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
       <div class="wrap">
         <div class="gallery-header">
-          <h2 id="gallery-title">From the camera roll.</h2>
-          <p>Six frames from our December travels, taken with Ambrite while we were building it.</p>
+          <h2 id="gallery-title" data-i18n="galleryTitle">From the camera roll.</h2>
+          <p data-i18n="galleryDescription">Six frames from our December travels, taken with Ambrite while we were building it.</p>
         </div>
         <div class="light-table">
-          <div class="contact-sheet" role="group" aria-label="Select a photograph">
-            <button type="button" class="frame" aria-pressed="true" data-src="assets/photo-310.webp" data-title="Bratislava" data-date="2026-12-25" data-alt="A narrow cobbled street framed by golden buildings and a green church tower">
-              <img src="assets/photo-310.webp" alt="A narrow cobbled street in Bratislava" width="800" height="1200">
-              <span class="frame-number"><span>01</span><span>Bratislava</span></span>
+          <div class="contact-sheet" role="group" aria-label="Select a photograph" data-i18n-aria="selectPhoto">
+            <button type="button" class="frame" aria-pressed="true" data-src="assets/photo-310.webp" data-city="bratislava" data-date="2026-12-25">
+              <img src="assets/photo-310.webp" alt="A narrow cobbled street framed by golden buildings and a green church tower" data-i18n-alt="photo310Alt" width="800" height="1200">
+              <span class="frame-number"><span>01</span><span data-i18n="bratislava">Bratislava</span></span>
             </button>
-            <button type="button" class="frame" aria-pressed="false" data-src="assets/photo-270.webp" data-title="Vienna" data-date="2026-12-24" data-alt="An illuminated church with a pointed tower against a dark night sky">
-              <img src="assets/photo-270.webp" alt="An illuminated church in Vienna at night" width="800" height="1200">
-              <span class="frame-number"><span>02</span><span>Vienna</span></span>
+            <button type="button" class="frame" aria-pressed="false" data-src="assets/photo-270.webp" data-city="vienna" data-date="2026-12-24">
+              <img src="assets/photo-270.webp" alt="An illuminated church with a pointed tower against a dark night sky" data-i18n-alt="photo270Alt" width="800" height="1200">
+              <span class="frame-number"><span>02</span><span data-i18n="vienna">Vienna</span></span>
             </button>
-            <button type="button" class="frame" aria-pressed="false" data-src="assets/photo-365.webp" data-title="Bratislava" data-date="2026-12-25" data-alt="A red tram approaching through a steel bridge under a cloudy sky">
-              <img src="assets/photo-365.webp" alt="A tram crossing a bridge in Bratislava" width="800" height="1200">
-              <span class="frame-number"><span>03</span><span>Bratislava</span></span>
+            <button type="button" class="frame" aria-pressed="false" data-src="assets/photo-365.webp" data-city="bratislava" data-date="2026-12-25">
+              <img src="assets/photo-365.webp" alt="A red tram approaching through a steel bridge under a cloudy sky" data-i18n-alt="photo365Alt" width="800" height="1200">
+              <span class="frame-number"><span>03</span><span data-i18n="bratislava">Bratislava</span></span>
             </button>
-            <button type="button" class="frame" aria-pressed="false" data-src="assets/photo-407.webp" data-title="Vienna" data-date="2026-12-26" data-alt="A view looking up through a large stone arch and courtyard">
-              <img src="assets/photo-407.webp" alt="An architectural arch in Vienna" width="800" height="1200">
-              <span class="frame-number"><span>04</span><span>Vienna</span></span>
+            <button type="button" class="frame" aria-pressed="false" data-src="assets/photo-407.webp" data-city="vienna" data-date="2026-12-26">
+              <img src="assets/photo-407.webp" alt="A view looking up through a large stone arch and courtyard" data-i18n-alt="photo407Alt" width="800" height="1200">
+              <span class="frame-number"><span>04</span><span data-i18n="vienna">Vienna</span></span>
             </button>
-            <button type="button" class="frame" aria-pressed="false" data-src="assets/photo-366.webp" data-title="Bratislava" data-date="2026-12-25" data-alt="A pale blue church beneath a blue and clouded sky">
-              <img src="assets/photo-366.webp" alt="The Blue Church in Bratislava" width="800" height="1200">
-              <span class="frame-number"><span>05</span><span>Bratislava</span></span>
+            <button type="button" class="frame" aria-pressed="false" data-src="assets/photo-366.webp" data-city="bratislava" data-date="2026-12-25">
+              <img src="assets/photo-366.webp" alt="A pale blue church beneath a blue and clouded sky" data-i18n-alt="photo366Alt" width="800" height="1200">
+              <span class="frame-number"><span>05</span><span data-i18n="bratislava">Bratislava</span></span>
             </button>
-            <button type="button" class="frame" aria-pressed="false" data-src="assets/photo-373.webp" data-title="Bratislava" data-date="2026-12-25" data-alt="Traffic and street lights along a city road at dusk">
-              <img src="assets/photo-373.webp" alt="A city road in Bratislava after dark" width="800" height="1200">
-              <span class="frame-number"><span>06</span><span>Bratislava</span></span>
+            <button type="button" class="frame" aria-pressed="false" data-src="assets/photo-373.webp" data-city="bratislava" data-date="2026-12-25">
+              <img src="assets/photo-373.webp" alt="Traffic and street lights along a city road at dusk" data-i18n-alt="photo373Alt" width="800" height="1200">
+              <span class="frame-number"><span>06</span><span data-i18n="bratislava">Bratislava</span></span>
             </button>
           </div>
           <figure class="print-view">
@@ -260,57 +287,57 @@
             <figcaption class="print-meta">
               <div aria-live="polite"><strong id="photo-location">Bratislava</strong><small id="photo-date">25 December 2026</small></div>
               <div class="gallery-controls">
-                <button type="button" id="previous-photo" aria-label="Previous photograph">
+                <button type="button" id="previous-photo" aria-label="Previous photograph" data-i18n-aria="previousPhoto">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
                 </button>
-                <button type="button" id="next-photo" aria-label="Next photograph">
+                <button type="button" id="next-photo" aria-label="Next photograph" data-i18n-aria="nextPhoto">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>
                 </button>
               </div>
             </figcaption>
           </figure>
         </div>
-        <p class="gallery-caption">Select a frame to see the picture.</p>
+        <p class="gallery-caption" data-i18n="galleryCaption">Select a frame to see the picture.</p>
       </div>
     </section>
 
     <section class="camera-section" id="camera" aria-labelledby="camera-title">
       <div class="wrap">
         <div class="camera-heading">
-          <h2 id="camera-title">Before and after the shutter.</h2>
-          <p>Ambrite makes choosing a film, taking a picture and looking back at a roll part of the same experience.</p>
+          <h2 id="camera-title" data-i18n="cameraTitle">Before and after the shutter.</h2>
+          <p data-i18n="cameraDescription">Ambrite makes choosing a film, taking a picture and looking back at a roll part of the same experience.</p>
         </div>
         <div class="screens">
           <article class="screen">
-            <img src="assets/films.webp" alt="Ambrite film selection showing four of its film simulations" width="640" height="1367" loading="lazy">
-            <div class="screen-copy"><h3>Choose a film.</h3><p>30 looks named after stones. See how each film renders color and light in your viewfinder, before you take the picture.</p></div>
+            <img src="assets/films.webp" alt="Ambrite film selection showing four of its film simulations" data-i18n-alt="filmAlt" width="640" height="1367" loading="lazy">
+            <div class="screen-copy"><h3 data-i18n="filmTitle">Choose a film.</h3><p data-i18n="filmDescription">30 looks named after stones. See how each film renders color and light in your viewfinder, before you take the picture.</p></div>
           </article>
           <article class="screen">
-            <img src="assets/roll.webp" alt="Ambrite contact sheet with 36 film frames and photographs" width="640" height="1367" loading="lazy">
-            <div class="screen-copy"><h3>Keep a roll.</h3><p>Make 36 frames and look back at them together. Every picture remembers the film it was taken on.</p></div>
+            <img src="assets/roll.webp" alt="Ambrite contact sheet with 36 film frames and photographs" data-i18n-alt="rollAlt" width="640" height="1367" loading="lazy">
+            <div class="screen-copy"><h3 data-i18n="rollTitle">Keep a roll.</h3><p data-i18n="rollDescription">Make 36 frames and look back at them together. Every picture remembers the film it was taken on.</p></div>
           </article>
           <article class="screen">
-            <img src="assets/print.webp" alt="Photograph in Ambrite with a paper border and date" width="640" height="1367" loading="lazy">
-            <div class="screen-copy"><h3>Make a print.</h3><p>Edit or share with a paper border and the date. Give a photograph a frame that suits the moment.</p></div>
+            <img src="assets/print.webp" alt="Photograph in Ambrite with a paper border and date" data-i18n-alt="printAlt" width="640" height="1367" loading="lazy">
+            <div class="screen-copy"><h3 data-i18n="printTitle">Make a print.</h3><p data-i18n="printDescription">Edit or share with a paper border and the date. Give a photograph a frame that suits the moment.</p></div>
           </article>
         </div>
         <div class="details">
-          <p><strong>Also in Ambrite</strong> &nbsp; Five picture formats, film looks in video, a photo editor, and nine lens looks from 13 to 120 mm, depending on your iPhone.</p>
-          <p>Film simulations from GlassMeter by <a href="https://glass-works.ai" style="text-decoration:underline;text-underline-offset:3px">Glass Works</a>, licensed under CC BY 4.0.</p>
+          <p><strong data-i18n="alsoInApp">Also in Ambrite</strong> &nbsp; <span data-i18n="details">Five picture formats, film looks in video, a photo editor, and nine lens looks from 13 to 120 mm, depending on your iPhone.</span></p>
+          <p><span data-i18n="filmCredit1">Film simulations from GlassMeter by</span> <a href="https://glass-works.ai" style="text-decoration:underline;text-underline-offset:3px">Glass Works</a><span data-i18n="filmCredit2">, licensed under CC BY 4.0.</span></p>
         </div>
       </div>
     </section>
 
     <section class="wrap privacy-section">
       <div>
-        <h2>A camera of your own.</h2>
-        <p>Your photos and videos live on your iPhone. Ambrite is private by design, with optional copies in your Photos library.</p>
-        <a href="privacy.html">Privacy policy</a>
+        <h2 data-i18n="privacyTitle">A camera of your own.</h2>
+        <p data-i18n="privacyDescription">Your photos and videos live on your iPhone. Ambrite is private by design, with optional copies in your Photos library.</p>
+        <a href="privacy.html" hreflang="en" data-i18n="privacyLink">Privacy policy</a>
       </div>
       <ul class="privacy-list">
-        <li>No account needed <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></li>
-        <li>No advertising <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></li>
-        <li>No tracking or data collection <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></li>
+        <li><span data-i18n="noAccount">No account needed</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></li>
+        <li><span data-i18n="noAds">No advertising</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></li>
+        <li><span data-i18n="noTracking">No tracking or data collection</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></li>
       </ul>
     </section>
   </main>
@@ -318,36 +345,12 @@
   <footer class="footer">
     <div class="wrap">
       <div class="footer-top">
-        <div class="launch"><img src="assets/icon.webp" alt="" width="52" height="52"><div><strong>Ambrite for iPhone</strong><small>Coming soon to the App Store</small></div></div>
-        <div class="footer-links"><a href="support.html">Help and contact</a><a href="privacy.html">Privacy policy</a></div>
+        <div class="launch"><img src="assets/icon.webp" alt="" width="52" height="52"><div><strong data-i18n="footerTitle">Ambrite for iPhone</strong><small data-i18n="comingSoon">Coming soon to the App Store</small></div></div>
+        <div class="footer-links"><a href="support.html" hreflang="en" data-i18n="supportLink">Help and contact</a><a href="privacy.html" hreflang="en" data-i18n="privacyLink">Privacy policy</a></div>
       </div>
-      <div class="footer-bottom"><span>© 2026 Ambrite</span><span>Created by Hamza Ait Abdelouahab</span></div>
+      <div class="footer-bottom"><span data-i18n="copyright">© 2026 Ambrite</span><span data-i18n="createdBy">Created by Hamza Ait Abdelouahab</span></div>
     </div>
   </footer>
-  <script>
-    const frames = Array.from(document.querySelectorAll(".frame"));
-    const selectedPhoto = document.getElementById("selected-photo");
-    const locationLabel = document.getElementById("photo-location");
-    const dateLabel = document.getElementById("photo-date");
-    let currentIndex = 0;
-
-    function selectFrame(index) {
-      currentIndex = (index + frames.length) % frames.length;
-      const frame = frames[currentIndex];
-      frames.forEach((item, position) => {
-        item.setAttribute("aria-pressed", String(position === currentIndex));
-      });
-      selectedPhoto.src = frame.dataset.src;
-      selectedPhoto.alt = frame.dataset.alt;
-      locationLabel.textContent = frame.dataset.title;
-      dateLabel.textContent = new Intl.DateTimeFormat("en-GB", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"}).format(new Date(frame.dataset.date));
-    }
-
-    frames.forEach((frame, index) => {
-      frame.addEventListener("click", () => selectFrame(index));
-    });
-    document.getElementById("previous-photo").addEventListener("click", () => selectFrame(currentIndex - 1));
-    document.getElementById("next-photo").addEventListener("click", () => selectFrame(currentIndex + 1));
-  </script>
+  <script src="assets/landing.js" defer></script>
 </body>
 </html>
